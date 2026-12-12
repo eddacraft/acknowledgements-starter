@@ -23,6 +23,12 @@ kit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 
 ## [Unreleased]
 
+### Changed
+
+- `drivers/node.sh` now discovers `license-checker-rseidelsohn` first (falling
+  back to legacy `license-checker`) so consumers can migrate off unmaintained
+  `license-checker@25.0.1` without breaking existing setups.
+
 ### Fixed
 
 - Canonicalise consecutive empty lines in driver output so equivalent upstream

@@ -93,12 +93,18 @@ if [ -z "$found_nm" ]; then
   exit 1
 fi
 
-# Prefer the project-local binary. A documented `npm install --save-dev
-# license-checker` puts it in node_modules/.bin, which is not on PATH
-# when the adopter runs the generator directly.
+# Prefer the project-local binary (maintained `license-checker-rseidelsohn`
+# first, falling back to legacy `license-checker`). A documented
+# `npm install --save-dev license-checker-rseidelsohn` puts it in
+# node_modules/.bin, which is not on PATH when the adopter runs the
+# generator directly.
 license_checker=""
 nm_search="$manifest_dir"
 while [ "$nm_search" != "/" ]; do
+  if [ -x "$nm_search/node_modules/.bin/license-checker-rseidelsohn" ]; then
+    license_checker="$nm_search/node_modules/.bin/license-checker-rseidelsohn"
+    break
+  fi
   if [ -x "$nm_search/node_modules/.bin/license-checker" ]; then
     license_checker="$nm_search/node_modules/.bin/license-checker"
     break
@@ -106,15 +112,15 @@ while [ "$nm_search" != "/" ]; do
   nm_search="$(dirname "$nm_search")"
 done
 if [ -z "$license_checker" ]; then
-  license_checker="$(command -v license-checker 2>/dev/null || true)"
+  license_checker="$(command -v license-checker-rseidelsohn 2>/dev/null || command -v license-checker 2>/dev/null || true)"
 fi
 if [ -z "$license_checker" ]; then
-  echo "drivers/node.sh: license-checker not installed." >&2
+  echo "drivers/node.sh: license-checker-rseidelsohn (or license-checker) not installed." >&2
   echo "  install it as a devDependency at the workspace root (or next to the" >&2
   echo "  manifest). The driver looks in node_modules/.bin walking up from" >&2
   echo "  $manifest_dir, then on PATH:" >&2
-  echo "    npm install --save-dev license-checker" >&2
-  echo "  A global install also works: npm install -g license-checker" >&2
+  echo "    npm install --save-dev license-checker-rseidelsohn" >&2
+  echo "  A global install also works: npm install -g license-checker-rseidelsohn" >&2
   exit 1
 fi
 
