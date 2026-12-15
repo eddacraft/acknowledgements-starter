@@ -23,16 +23,27 @@ kit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-15
+
+The Node driver prefers the maintained scanner. Install notes match that order.
+A project that only has `license-checker` still runs.
+
 ### Changed
 
-- `drivers/node.sh` now discovers `license-checker-rseidelsohn` first (falling
-  back to legacy `license-checker`) so consumers can migrate off unmaintained
-  `license-checker@25.0.1` without breaking existing setups.
+- `drivers/node.sh` discovers `license-checker-rseidelsohn` first and falls back
+  to `license-checker`.
+- Node install notes name both packages. The fork pulls `tar` 7 through
+  `pacote`. `license-checker@25.0.1` does not pull `tar`; it is unmaintained and
+  resolves `glob` 7, which breaks if forced onto `glob` 14.
 
 ### Fixed
 
 - Canonicalise consecutive empty lines in driver output so equivalent upstream
   licence files cannot make the freshness check oscillate between runs.
+
+### Documentation
+
+- The public pin example is `v1.3.1`.
 
 ## [1.3.0] - 2026-08-22
 

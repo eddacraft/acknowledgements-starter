@@ -9,8 +9,9 @@ between, and below the markers is preserved verbatim.
 
 Shipped drivers: Rust
 ([`cargo-about`](https://github.com/EmbarkStudios/cargo-about)), Node
-([`license-checker`](https://github.com/davglass/license-checker)), Go
-([`go-licenses`](https://github.com/google/go-licenses)), Python
+([`license-checker-rseidelsohn`](https://github.com/RSeidelsohn/license-checker-rseidelsohn),
+with [`license-checker`](https://github.com/davglass/license-checker) as the
+fallback), Go ([`go-licenses`](https://github.com/google/go-licenses)), Python
 ([`pip-licenses`](https://github.com/raimon49/pip-licenses)), and bundled
 binaries (a hand-maintained inventory, no external tool). Existing consumers
 with a legacy flat `[rust]` config keep working unchanged via a back-compat shim
@@ -120,10 +121,10 @@ the contract those instructions point at.
    tools/starters/acknowledgements/generate-acknowledgements.sh
    ```
 
-   Node: `npm install --save-dev license-checker` — the driver finds
-   `node_modules/.bin` itself. Go: `go-licenses` on `PATH` and
-   `go mod download`. Python: install `pip-licenses` into the venv you point
-   `venv_path` at.
+   Node: `npm install --save-dev license-checker-rseidelsohn` — the driver finds
+   `node_modules/.bin` itself and falls back to `license-checker`. Go:
+   `go-licenses` on `PATH` and `go mod download`. Python: install `pip-licenses`
+   into the venv you point `venv_path` at.
 
 6. Ship the notice with the artefact you redistribute — not the kit.
    - **npm:** add `ACKNOWLEDGEMENTS.md` to `package.json` `"files"`.
@@ -516,12 +517,24 @@ package is not attributed to itself. `--excludePrivatePackages` is also
 always-on: workspace packages marked `"private": true` stay out. Use `exclude`
 only for extra hoisted internals, not for the consumer package.
 
-The driver looks for `license-checker` in `node_modules/.bin` walking up from
-the manifest, then on `PATH`. Install per-project:
+The driver looks for `license-checker-rseidelsohn` in `node_modules/.bin`
+walking up from the manifest, then `license-checker`, then on `PATH`. Install
+the preferred scanner per-project:
 
 ```bash
-npm install --save-dev license-checker
+npm install --save-dev license-checker-rseidelsohn
 ```
+
+A tree that only has `license-checker` still runs.
+
+`license-checker-rseidelsohn@5.0.1` reaches `tar` 7 through `@npmcli/arborist`
+and `pacote`. Those advisories are fixed in `tar` 8, and released `pacote` still
+calls the `tar` 7 stream API
+([npm/pacote#549](https://github.com/npm/pacote/pull/549)).
+`license-checker@25.0.1` does not pull `tar`. That package's last release is
+2022-06-19, and it resolves `glob@7.2.3` through `read-package-json@2.1.2`.
+`glob` 9 and later do not export the function that package calls, so forcing
+`glob` 14 makes the scan throw.
 
 ### `ecosystem = "go"`
 

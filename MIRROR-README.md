@@ -3,8 +3,10 @@
 A drop-in third-party-attribution pipeline. A dispatcher reads a `[[blocks]]`
 array from `attribution.toml` and routes each block to an ecosystem-specific
 driver — Rust ([`cargo-about`](https://github.com/EmbarkStudios/cargo-about)),
-Node ([`license-checker`](https://github.com/davglass/license-checker)), Go
-([`go-licenses`](https://github.com/google/go-licenses)), Python
+Node
+([`license-checker-rseidelsohn`](https://github.com/RSeidelsohn/license-checker-rseidelsohn),
+with [`license-checker`](https://github.com/davglass/license-checker) as the
+fallback), Go ([`go-licenses`](https://github.com/google/go-licenses)), Python
 ([`pip-licenses`](https://github.com/raimon49/pip-licenses)), and
 hand-maintained bundled binaries — splicing each driver's output between
 `BEGIN`/`END` marker comments in a target markdown file (typically
@@ -56,11 +58,11 @@ or pull from `main` (above) to track the bleeding edge.
 To pin a **specific, immutable version** instead, adopt or pull from a release
 tag (`vX.Y.Z`). Use the current latest on the
 [Releases page](https://github.com/eddacraft/acknowledgements-starter/releases)
-— do not copy an old tag from an earlier README. This release is `v1.3.0`:
+— do not copy an old tag from an earlier README. This release is `v1.3.1`:
 
 ```bash
 git subtree add --prefix tools/starters/acknowledgements \
-  https://github.com/eddacraft/acknowledgements-starter.git v1.3.0 --squash
+  https://github.com/eddacraft/acknowledgements-starter.git v1.3.1 --squash
 ```
 
 Release tags are append-only — a published `vX.Y.Z` never changes. Each release
