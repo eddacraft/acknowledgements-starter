@@ -41,6 +41,7 @@ TESTS=(
   version-changelog-consistency.sh
   node-driver-preflight.sh
   node-driver-render.sh
+  node-driver-fork.sh
   node-driver-strict.sh
   node-cold-adopt.sh
   rust-cold-adopt.sh

@@ -23,6 +23,12 @@ kit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 
 ## [Unreleased]
 
+### Added
+
+- Node driver test installs `license-checker-rseidelsohn@5.0.1` beside a failing
+  `license-checker` and still generates. The preferred binary is the one that
+  runs.
+
 ## [1.3.1] - 2026-12-15
 
 The Node driver prefers the maintained scanner. Install notes match that order.
