@@ -23,6 +23,13 @@ kit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-28
+
+Bundled-binaries tables generated on macOS were wrong and now render correctly.
+1.3.1 was never published as a tag, so this release also carries its changes:
+the Node driver prefers `license-checker-rseidelsohn`, and empty lines in driver
+output no longer make the freshness check flip between runs.
+
 ### Added
 
 - Node driver test installs `license-checker-rseidelsohn@5.0.1` beside a failing
@@ -36,6 +43,10 @@ kit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
   licence blank. If you generated a bundled-binaries block on macOS, regenerate
   it.
 - The licence drift self-test no longer needs bash 4.
+
+### Documentation
+
+- The public pin example is `v1.3.2`.
 
 ## [1.3.1] - 2026-12-15
 
