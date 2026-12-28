@@ -67,7 +67,7 @@ if [ ! -f "$inventory_path" ]; then
 fi
 
 # ── Parse + validate the inventory ───────────────────────────────────
-# Emit one tab-separated record per [[binary]] entry: name, version,
+# Emit one record per [[binary]] entry, separated by \037: name, version,
 # spdx, source. Validation (missing name/spdx) fails in awk naming the
 # offender. Unknown keys are ignored. Minimal TOML — single-line basic
 # string values only, matching the rest of the kit's parsers.
@@ -101,10 +101,12 @@ if ! LC_ALL=C awk '
         printf "drivers/bundled-binaries.sh: binary '\''%s'\'' (near line %d) is missing required field '\''spdx'\''\n", name, start > "/dev/stderr"
         rc = 1
       } else {
-        # SOH (\001) field separator, not tab: tab is an IFS whitespace
-        # class, so the render`s `IFS=$'\''\001'\'' read` would collapse a
-        # `\t\t` (an omitted optional field) and shift later columns left.
-        printf "%s\001%s\001%s\001%s\n", name, version, spdx, source
+        # US (\037) field separator, not tab: tab is an IFS whitespace
+        # class, so the render`s `read` would collapse a `\t\t` (an omitted
+        # optional field) and shift later columns left. Not \001 or \177
+        # either: bash 3.2 (the macOS system bash) uses both internally and
+        # does not split on \001, so every field landed in the first column.
+        printf "%s\037%s\037%s\037%s\n", name, version, spdx, source
       }
     }
     name = ""; version = ""; spdx = ""; source = ""; started = 0
@@ -140,7 +142,7 @@ md_cell() { local s="$1"; printf '%s' "${s//|/\\|}"; }
 {
   echo "| Binary | Version | License | Source |"
   echo "|---|---|---|---|"
-  LC_ALL=C sort "$records" | while IFS=$'\001' read -r name version spdx source; do
+  LC_ALL=C sort "$records" | while IFS=$'\037' read -r name version spdx source; do
     printf '| %s | %s | %s | %s |\n' \
       "$(md_cell "$name")" "$(md_cell "${version:-—}")" \
       "$(md_cell "$spdx")" "$(md_cell "${source:-—}")"

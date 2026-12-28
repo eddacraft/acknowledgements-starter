@@ -271,7 +271,11 @@ EOF
 # are not the four generated-header lines. The note is the only entry
 # carrying a comment, so every `  # `-prefixed line that isn't a header
 # belongs to the wrapped note.
-mapfile -t s5_note_lines < <(
+# A read loop, not `mapfile`: macOS ships bash 3.2, which has no `mapfile`.
+s5_note_lines=()
+while IFS= read -r s5_line; do
+  s5_note_lines+=("$s5_line")
+done < <(
   awk '
     /BEGIN AUTO-GENERATED FROM licences.toml — accepted/ { inblock=1; next }
     /END AUTO-GENERATED FROM licences.toml — accepted/   { inblock=0 }

@@ -29,6 +29,14 @@ kit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
   `license-checker` and still generates. The preferred binary is the one that
   runs.
 
+### Fixed
+
+- `drivers/bundled-binaries.sh` renders its columns correctly under the macOS
+  system bash (3.2). It put every field in the Binary column and left the
+  licence blank. If you generated a bundled-binaries block on macOS, regenerate
+  it.
+- The licence drift self-test no longer needs bash 4.
+
 ## [1.3.1] - 2026-12-15
 
 The Node driver prefers the maintained scanner. Install notes match that order.
