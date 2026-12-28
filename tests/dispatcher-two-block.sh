@@ -193,7 +193,7 @@ echo "ok scenario 1: two-block round-trip + idempotency + --check green"
 # Then write, then verify the OTHER block's content is byte-identical
 # to what it was before the rewrite.
 scenario2="$fixture_root/partial"
-cp -r "$scenario1" "$scenario2"
+cp -R "$scenario1" "$scenario2"
 beta_section_before="$(awk '
   /<!-- BEGIN AUTO-GENERATED beta -->/ { capture=1 }
   capture { print }

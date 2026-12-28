@@ -127,8 +127,8 @@ fi
 }
 
 # Sanity: target file changed (markers no longer adjacent).
-if grep -A1 'BEGIN AUTO-GENERATED node' "$project/ACKNOWLEDGEMENTS.md" \
-     | grep -q 'END AUTO-GENERATED node'; then
+if grep -q 'END AUTO-GENERATED node' \
+     < <(grep -A1 'BEGIN AUTO-GENERATED node' "$project/ACKNOWLEDGEMENTS.md"); then
   echo "fail: generator left the node block empty (markers still adjacent)" >&2
   exit 1
 fi
@@ -137,15 +137,15 @@ fi
 # also carries the package's version + licence.
 block_body="$(awk '/BEGIN AUTO-GENERATED node/,/END AUTO-GENERATED node/' \
               "$project/ACKNOWLEDGEMENTS.md")"
-if ! printf '%s' "$block_body" | grep -qE 'fake-a.*1\.0\.0.*MIT'; then
+if ! grep -qE 'fake-a.*1\.0\.0.*MIT' <<<"$block_body"; then
   echo "fail: rendered block missing fake-a/1.0.0/MIT row (body: $block_body)" >&2
   exit 1
 fi
-if ! printf '%s' "$block_body" | grep -qE 'fake-b.*2\.0\.0.*Apache-2\.0'; then
+if ! grep -qE 'fake-b.*2\.0\.0.*Apache-2\.0' <<<"$block_body"; then
   echo "fail: rendered block missing fake-b/2.0.0/Apache-2.0 row (body: $block_body)" >&2
   exit 1
 fi
-if printf '%s' "$block_body" | grep -q 'attrib-node-fixture'; then
+if grep -q 'attrib-node-fixture' <<<"$block_body"; then
   echo "fail: consumer package was attributed to itself (body: $block_body)" >&2
   exit 1
 fi
@@ -171,7 +171,7 @@ fi
 # Cell escaping: the `|` in fake-a's repository URL must be escaped, and
 # the row must still have exactly the four columns the header declares.
 # An unescaped `|` would silently split the row into five cells.
-if ! printf '%s' "$block_body" | grep -qF 'fake-a\|escaped'; then
+if ! grep -qF 'fake-a\|escaped' <<<"$block_body"; then
   echo "fail: fake-a repository URL with a '|' was not escaped (body: $block_body)" >&2
   exit 1
 fi

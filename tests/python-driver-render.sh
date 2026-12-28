@@ -70,7 +70,7 @@ fi
 # Guard against a pip-licenses/Python incompatibility that enumerates no
 # packages (seen on bleeding-edge CPython) — that is an environment
 # limitation, not a driver defect, so skip rather than fail.
-if ! "$venv/bin/pip-licenses" --format markdown 2>/dev/null | grep -q 'fixture-dep'; then
+if ! grep -q 'fixture-dep' < <("$venv/bin/pip-licenses" --format markdown 2>/dev/null); then
   echo "skip: pip-licenses reports no packages for a known-populated venv (Python/tool incompat)" >&2
   exit 0
 fi
@@ -113,7 +113,7 @@ EOF
 
 block_body="$(awk '/BEGIN AUTO-GENERATED python/,/END AUTO-GENERATED python/' \
               "$fixture_root/ACKNOWLEDGEMENTS.md")"
-if ! printf '%s' "$block_body" | grep -qE 'fixture-dep.*1\.0\.0.*MIT'; then
+if ! grep -qE 'fixture-dep.*1\.0\.0.*MIT' <<<"$block_body"; then
   echo "fail: rendered block missing fixture-dep/1.0.0/MIT row" >&2
   echo "body: $block_body" >&2
   exit 1
@@ -123,7 +123,7 @@ fi
 # tooling is NOT attributed (catches a regression that drops the
 # self-exclusion, e.g. via --with-system).
 for tool in pip-licenses prettytable wcwidth; do
-  if printf '%s' "$block_body" | grep -qi -- "$tool"; then
+  if grep -qi -- "$tool" <<<"$block_body"; then
     echo "fail: rendered block attributed the pip-licenses tool chain ('$tool')" >&2
     echo "body: $block_body" >&2
     exit 1

@@ -64,7 +64,7 @@ if [ "$exit1" -eq 0 ]; then
   echo "fail scenario 1: driver accepted 0 arguments instead of erroring" >&2
   exit 1
 fi
-if ! printf '%s' "$out1" | grep -q "expected 2 arguments"; then
+if ! grep -q "expected 2 arguments" <<<"$out1"; then
   echo "fail scenario 1: stderr lacks 'expected 2 arguments' (got: $out1)" >&2
   exit 1
 fi
@@ -82,7 +82,7 @@ if [ "$exit2" -eq 0 ]; then
   echo "fail scenario 2: driver accepted nonexistent manifest_path" >&2
   exit 1
 fi
-if ! printf '%s' "$out2" | grep -q "manifest_path"; then
+if ! grep -q "manifest_path" <<<"$out2"; then
   echo "fail scenario 2: stderr lacks 'manifest_path' (got: $out2)" >&2
   exit 1
 fi
@@ -111,11 +111,11 @@ if [ "$exit3" -eq 0 ]; then
   echo "fail scenario 3: driver accepted missing node_modules" >&2
   exit 1
 fi
-if ! printf '%s' "$out3" | grep -q "node_modules"; then
+if ! grep -q "node_modules" <<<"$out3"; then
   echo "fail scenario 3: stderr lacks 'node_modules' (got: $out3)" >&2
   exit 1
 fi
-if ! printf '%s' "$out3" | grep -qiE "npm install|pnpm install|yarn install"; then
+if ! grep -qiE "npm install|pnpm install|yarn install" <<<"$out3"; then
   echo "fail scenario 3: stderr lacks an installer hint (got: $out3)" >&2
   exit 1
 fi
@@ -156,7 +156,7 @@ if [ "$exit4" -eq 0 ]; then
   echo "fail scenario 4: driver ran with no license-checker on PATH" >&2
   exit 1
 fi
-if ! printf '%s' "$out4" | grep -q "license-checker"; then
+if ! grep -q "license-checker" <<<"$out4"; then
   echo "fail scenario 4: stderr lacks 'license-checker' (got: $out4)" >&2
   exit 1
 fi

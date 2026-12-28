@@ -131,15 +131,15 @@ fi
 
 block_body="$(awk '/BEGIN AUTO-GENERATED node/,/END AUTO-GENERATED node/' \
               "$project/ACKNOWLEDGEMENTS.md")"
-if ! printf '%s' "$block_body" | grep -qE 'fake-a.*1\.0\.0.*MIT'; then
+if ! grep -qE 'fake-a.*1\.0\.0.*MIT' <<<"$block_body"; then
   echo "fail: rendered block missing fake-a/1.0.0/MIT (body: $block_body)" >&2
   exit 1
 fi
-if ! printf '%s' "$block_body" | grep -qE 'fake-b.*2\.0\.0.*Apache-2\.0'; then
+if ! grep -qE 'fake-b.*2\.0\.0.*Apache-2\.0' <<<"$block_body"; then
   echo "fail: rendered block missing fake-b/2.0.0/Apache-2.0 (body: $block_body)" >&2
   exit 1
 fi
-if printf '%s' "$block_body" | grep -q 'attrib-node-fork-fixture'; then
+if grep -q 'attrib-node-fork-fixture' <<<"$block_body"; then
   echo "fail: consumer package was attributed to itself (body: $block_body)" >&2
   exit 1
 fi

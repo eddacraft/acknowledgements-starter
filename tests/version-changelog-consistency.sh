@@ -91,7 +91,7 @@ if [ "$exit2" -eq 0 ]; then
   echo "fail scenario 2: checker accepted VERSION 1.2.0 vs heading 1.3.0" >&2
   exit 1
 fi
-if ! printf '%s' "$out2" | grep -q "1.2.0" || ! printf '%s' "$out2" | grep -q "1.3.0"; then
+if ! grep -q "1.2.0" <<<"$out2" || ! grep -q "1.3.0" <<<"$out2"; then
   echo "fail scenario 2: stderr does not name both versions (got: $out2)" >&2
   exit 1
 fi
@@ -108,7 +108,7 @@ if [ "$exit3" -eq 0 ]; then
   echo "fail scenario 3: checker accepted malformed VERSION 'v1.0'" >&2
   exit 1
 fi
-if ! printf '%s' "$out3" | grep -qiE "semver|version"; then
+if ! grep -qiE "semver|version" <<<"$out3"; then
   echo "fail scenario 3: stderr lacks a version/semver hint (got: $out3)" >&2
   exit 1
 fi
@@ -138,7 +138,7 @@ if [ "$exit4" -eq 0 ]; then
   echo "fail scenario 4: checker accepted a missing CHANGELOG.md" >&2
   exit 1
 fi
-if ! printf '%s' "$out4" | grep -q "CHANGELOG.md"; then
+if ! grep -q "CHANGELOG.md" <<<"$out4"; then
   echo "fail scenario 4: stderr does not name CHANGELOG.md (got: $out4)" >&2
   exit 1
 fi
@@ -163,7 +163,7 @@ if [ "$exit5b" -eq 0 ]; then
   echo "fail scenario 5b: mismatching --tag v2.2.0 accepted" >&2
   exit 1
 fi
-if ! printf '%s' "$out5b" | grep -q "2.2.0" || ! printf '%s' "$out5b" | grep -q "2.1.0"; then
+if ! grep -q "2.2.0" <<<"$out5b" || ! grep -q "2.1.0" <<<"$out5b"; then
   echo "fail scenario 5b: stderr does not name both tag + VERSION (got: $out5b)" >&2
   exit 1
 fi

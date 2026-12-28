@@ -97,18 +97,18 @@ EOF
 block_body="$(awk '/BEGIN AUTO-GENERATED binaries/,/END AUTO-GENERATED binaries/' \
               "$fixture_root/ACKNOWLEDGEMENTS.md")"
 
-if ! printf '%s' "$block_body" | grep -qE 'OpenSSH.*9\.6p1.*BSD-3-Clause'; then
+if ! grep -qE 'OpenSSH.*9\.6p1.*BSD-3-Clause' <<<"$block_body"; then
   echo "fail: block missing the OpenSSH row" >&2
   echo "body: $block_body" >&2
   exit 1
 fi
-if ! printf '%s' "$block_body" | grep -qE 'FFmpeg.*7\.0.*LGPL-2\.1-or-later'; then
+if ! grep -qE 'FFmpeg.*7\.0.*LGPL-2\.1-or-later' <<<"$block_body"; then
   echo "fail: block missing the FFmpeg row" >&2
   echo "body: $block_body" >&2
   exit 1
 fi
 # Source column carried through.
-if ! printf '%s' "$block_body" | grep -q 'https://www.openssh.com/'; then
+if ! grep -q 'https://www.openssh.com/' <<<"$block_body"; then
   echo "fail: block missing the OpenSSH source URL" >&2
   echo "body: $block_body" >&2
   exit 1
@@ -124,20 +124,20 @@ fi
 
 # Inline comment must not corrupt the value: Mosh's version is exactly
 # "1.4.0", not "1.4.0  # latest…".
-if ! printf '%s' "$block_body" | grep -qE 'Mosh.*\| 1\.4\.0 \|.*GPL-3\.0-or-later'; then
+if ! grep -qE 'Mosh.*\| 1\.4\.0 \|.*GPL-3\.0-or-later' <<<"$block_body"; then
   echo "fail: Mosh row mis-parsed (inline comment leaked into the value?)" >&2
   echo "body: $block_body" >&2
   exit 1
 fi
 # A literal `|` in a cell must be escaped so it can't break the table.
-if ! printf '%s' "$block_body" | grep -qF 'https://mosh.org/ \| mirror'; then
+if ! grep -qF 'https://mosh.org/ \| mirror' <<<"$block_body"; then
   echo "fail: literal pipe in the source cell was not escaped" >&2
   echo "body: $block_body" >&2
   exit 1
 fi
 # Omitted optional field must NOT shift columns: Tini has no version, so
 # the Version cell is `—` and MIT must land in the Licence column.
-if ! printf '%s' "$block_body" | grep -qE '\| Tini \| — \| MIT \|'; then
+if ! grep -qE '\| Tini \| — \| MIT \|' <<<"$block_body"; then
   echo "fail: omitted version shifted Tini's columns (MIT not in Licence column?)" >&2
   echo "body: $block_body" >&2
   exit 1

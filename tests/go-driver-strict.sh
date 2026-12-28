@@ -127,12 +127,12 @@ if [ "$exit_code" -eq 0 ]; then
 fi
 
 # Error must name the offending library and indicate the licence.
-if ! printf '%s' "$out" | grep -q 'example\.com/thirdparty'; then
+if ! grep -q 'example\.com/thirdparty' <<<"$out"; then
   echo "fail scenario 1: error did not name the offending library example.com/thirdparty" >&2
   echo "  output: $out" >&2
   exit 1
 fi
-if ! printf '%s' "$out" | grep -qE 'MIT|disallowed|[Nn]ot allowed'; then
+if ! grep -qE 'MIT|disallowed|[Nn]ot allowed' <<<"$out"; then
   echo "fail scenario 1: error did not indicate the offending licence" >&2
   echo "  output: $out" >&2
   exit 1

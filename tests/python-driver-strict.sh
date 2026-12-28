@@ -58,7 +58,7 @@ if [ ! -x "$venv/bin/pip-licenses" ]; then
   echo "skip: pip-licenses console script not present after install" >&2
   exit 0
 fi
-if ! "$venv/bin/pip-licenses" --format markdown 2>/dev/null | grep -q 'fixture-dep'; then
+if ! grep -q 'fixture-dep' < <("$venv/bin/pip-licenses" --format markdown 2>/dev/null); then
   echo "skip: pip-licenses reports no packages for a known-populated venv (Python/tool incompat)" >&2
   exit 0
 fi
@@ -99,7 +99,7 @@ if [ "$exit_code" -eq 0 ]; then
   echo "  output: $out" >&2
   exit 1
 fi
-if ! printf '%s' "$out" | grep -q 'fixture-dep'; then
+if ! grep -q 'fixture-dep' <<<"$out"; then
   echo "fail scenario 1: error did not name the offending package fixture-dep" >&2
   echo "  output: $out" >&2
   exit 1
@@ -107,7 +107,7 @@ fi
 # Require the offending licence name specifically — not a generic status
 # word like "rejected" (which appears in the driver's header regardless),
 # so this assertion actually proves the licence was surfaced.
-if ! printf '%s' "$out" | grep -qE 'MIT'; then
+if ! grep -qE 'MIT' <<<"$out"; then
   echo "fail scenario 1: error did not name the offending licence (MIT)" >&2
   echo "  output: $out" >&2
   exit 1

@@ -50,7 +50,7 @@ if [ ! -x "$venv/bin/pip-licenses" ]; then
   exit 0
 fi
 reported="$("$venv/bin/pip-licenses" --format markdown --order name 2>/dev/null || true)"
-if ! printf '%s' "$reported" | grep -qi 'fixture-apache'; then
+if ! grep -qi 'fixture-apache' <<<"$reported"; then
   echo "skip: pip-licenses did not list fixture-apache" >&2
   exit 0
 fi
@@ -89,7 +89,7 @@ fi
 
 block="$(awk '/BEGIN AUTO-GENERATED python/,/END AUTO-GENERATED python/' \
          "$fixture_root/ACKNOWLEDGEMENTS.md")"
-if ! printf '%s' "$block" | grep -q 'fixture-apache'; then
+if ! grep -q 'fixture-apache' <<<"$block"; then
   echo "fail: generated block missing fixture-apache (body: $block)" >&2
   exit 1
 fi

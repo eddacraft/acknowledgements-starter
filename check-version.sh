@@ -100,7 +100,7 @@ version="${version%"${version##*[![:space:]]}"}"
 
 # Strict SemVer: numeric identifiers carry no leading zeros (0 or [1-9]…).
 semver_re='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$'
-if ! printf '%s' "$version" | grep -qE "$semver_re"; then
+if ! grep -qE "$semver_re" <<<"$version"; then
   echo "error: VERSION '$version' is not a valid semver (expected X.Y.Z) in $version_file" >&2
   exit 1
 fi
@@ -131,7 +131,7 @@ if [ -n "$tag" ]; then
   tag_version="${tag_version#v}"                            # drop a single leading v → X.Y.Z
   # A malformed double-prefixed tag (…-vvX.Y.Z) now leaves a leading "v",
   # which the semver check below rejects rather than silently accepting.
-  if ! printf '%s' "$tag_version" | grep -qE "$semver_re"; then
+  if ! grep -qE "$semver_re" <<<"$tag_version"; then
     echo "error: tag '$tag' does not carry a valid semver version (parsed '$tag_version')" >&2
     exit 1
   fi

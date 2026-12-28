@@ -138,7 +138,7 @@ EOF
 block_body="$(awk '/BEGIN AUTO-GENERATED go/,/END AUTO-GENERATED go/' \
               "$project/ACKNOWLEDGEMENTS.md")"
 
-if ! printf '%s' "$block_body" | grep -qE 'example\.com/thirdparty.*MIT'; then
+if ! grep -qE 'example\.com/thirdparty.*MIT' <<<"$block_body"; then
   echo "fail: rendered block missing the third-party module/MIT row" >&2
   echo "body: $block_body" >&2
   exit 1
@@ -146,7 +146,7 @@ fi
 
 # The fixture's own main module must NOT be attributed (it is the
 # project itself, not a third-party dependency).
-if printf '%s' "$block_body" | grep -q 'example\.com/fixture'; then
+if grep -q 'example\.com/fixture' <<<"$block_body"; then
   echo "fail: rendered block attributed the project's own main module" >&2
   echo "body: $block_body" >&2
   exit 1

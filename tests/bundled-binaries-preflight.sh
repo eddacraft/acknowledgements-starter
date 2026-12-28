@@ -33,7 +33,7 @@ if [ "$exit1" -eq 0 ]; then
   echo "fail scenario 1: driver accepted 0 arguments instead of erroring" >&2
   exit 1
 fi
-if ! printf '%s' "$out1" | grep -q "expected 2 arguments"; then
+if ! grep -q "expected 2 arguments" <<<"$out1"; then
   echo "fail scenario 1: stderr lacks 'expected 2 arguments' (got: $out1)" >&2
   exit 1
 fi
@@ -48,7 +48,7 @@ if [ "$exit2" -eq 0 ]; then
   echo "fail scenario 2: driver accepted nonexistent inventory_path" >&2
   exit 1
 fi
-if ! printf '%s' "$out2" | grep -q "inventory_path"; then
+if ! grep -q "inventory_path" <<<"$out2"; then
   echo "fail scenario 2: stderr lacks 'inventory_path' (got: $out2)" >&2
   exit 1
 fi
@@ -70,12 +70,12 @@ if [ "$exit3" -eq 0 ]; then
   echo "fail scenario 3: driver accepted an entry with no spdx field" >&2
   exit 1
 fi
-if ! printf '%s' "$out3" | grep -qi "spdx"; then
+if ! grep -qi "spdx" <<<"$out3"; then
   echo "fail scenario 3: stderr lacks a 'spdx' hint (got: $out3)" >&2
   exit 1
 fi
 # The error should name the offending binary so the curator can fix it.
-if ! printf '%s' "$out3" | grep -q "OpenSSH"; then
+if ! grep -q "OpenSSH" <<<"$out3"; then
   echo "fail scenario 3: error did not name the offending entry OpenSSH (got: $out3)" >&2
   exit 1
 fi
@@ -92,7 +92,7 @@ if [ "$exit4" -eq 0 ]; then
   echo "fail scenario 4: driver accepted an empty inventory (would splice an empty block)" >&2
   exit 1
 fi
-if ! printf '%s' "$out4" | grep -qiE "no .*binar|empty"; then
+if ! grep -qiE "no .*binar|empty" <<<"$out4"; then
   echo "fail scenario 4: stderr lacks an empty-inventory hint (got: $out4)" >&2
   exit 1
 fi

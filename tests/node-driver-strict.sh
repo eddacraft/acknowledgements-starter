@@ -114,12 +114,12 @@ fi
 # stderr must name the offending package (`fake-gpl`) so the operator
 # can act on it. Naming the licence (GPL-3.0) is a bonus but the
 # package identity is the load-bearing claim.
-if ! printf '%s' "$out" | grep -q 'fake-gpl'; then
+if ! grep -q 'fake-gpl' <<<"$out"; then
   echo "fail scenario 1: error did not name offending package fake-gpl" >&2
   echo "  output: $out" >&2
   exit 1
 fi
-if ! printf '%s' "$out" | grep -qE 'GPL|disallowed|not.*allow'; then
+if ! grep -qE 'GPL|disallowed|not.*allow' <<<"$out"; then
   echo "fail scenario 1: error did not indicate the offending licence" >&2
   echo "  output: $out" >&2
   exit 1

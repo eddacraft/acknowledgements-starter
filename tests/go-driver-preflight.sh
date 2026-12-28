@@ -57,7 +57,7 @@ if [ "$exit1" -eq 0 ]; then
   echo "fail scenario 1: driver accepted 0 arguments instead of erroring" >&2
   exit 1
 fi
-if ! printf '%s' "$out1" | grep -q "expected 2 arguments"; then
+if ! grep -q "expected 2 arguments" <<<"$out1"; then
   echo "fail scenario 1: stderr lacks 'expected 2 arguments' (got: $out1)" >&2
   exit 1
 fi
@@ -74,7 +74,7 @@ if [ "$exit2" -eq 0 ]; then
   echo "fail scenario 2: driver accepted nonexistent module_path" >&2
   exit 1
 fi
-if ! printf '%s' "$out2" | grep -q "module_path"; then
+if ! grep -q "module_path" <<<"$out2"; then
   echo "fail scenario 2: stderr lacks 'module_path' (got: $out2)" >&2
   exit 1
 fi
@@ -93,7 +93,7 @@ if [ "$exit3" -eq 0 ]; then
   echo "fail scenario 3: driver accepted nonexistent go_allow_path" >&2
   exit 1
 fi
-if ! printf '%s' "$out3" | grep -q "go_allow_path"; then
+if ! grep -q "go_allow_path" <<<"$out3"; then
   echo "fail scenario 3: stderr lacks 'go_allow_path' (got: $out3)" >&2
   exit 1
 fi
@@ -112,7 +112,7 @@ if [ "$exit4" -eq 0 ]; then
   echo "fail scenario 4: driver accepted a module_path with no go.mod ancestor" >&2
   exit 1
 fi
-if ! printf '%s' "$out4" | grep -q "go.mod"; then
+if ! grep -q "go.mod" <<<"$out4"; then
   echo "fail scenario 4: stderr lacks 'go.mod' (got: $out4)" >&2
   exit 1
 fi
@@ -147,7 +147,7 @@ if [ "$exit5" -eq 0 ]; then
   echo "fail scenario 5: driver ran with no go-licenses on PATH" >&2
   exit 1
 fi
-if ! printf '%s' "$out5" | grep -q "go-licenses"; then
+if ! grep -q "go-licenses" <<<"$out5"; then
   echo "fail scenario 5: stderr lacks 'go-licenses' (got: $out5)" >&2
   exit 1
 fi

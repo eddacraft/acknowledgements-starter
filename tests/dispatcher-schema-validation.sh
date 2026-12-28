@@ -111,7 +111,7 @@ if [ "$exit1" = "0" ]; then
   echo "$result1" >&2
   exit 1
 fi
-if ! echo "$result1" | grep -qi "mix\|both\|conflict\|mutually exclusive"; then
+if ! grep -qi "mix\|both\|conflict\|mutually exclusive" <<<"$result1"; then
   echo "FAIL scenario 1 (mixed schema): error does not name the mixed-schema conflict" >&2
   echo "$result1" >&2
   exit 1
@@ -140,7 +140,7 @@ if [ "$exit2" = "0" ]; then
   echo "$result2" >&2
   exit 1
 fi
-if ! echo "$result2" | grep -qi "name"; then
+if ! grep -qi "name" <<<"$result2"; then
   echo "FAIL scenario 2 (missing name): error does not mention the missing 'name' field" >&2
   echo "$result2" >&2
   exit 1
@@ -169,7 +169,7 @@ if [ "$exit3" = "0" ]; then
   echo "$result3" >&2
   exit 1
 fi
-if ! echo "$result3" | grep -qi "ecosystem"; then
+if ! grep -qi "ecosystem" <<<"$result3"; then
   echo "FAIL scenario 3 (missing ecosystem): error does not mention the missing 'ecosystem' field" >&2
   echo "$result3" >&2
   exit 1
@@ -199,7 +199,7 @@ if [ "$exit4" = "0" ]; then
   echo "$result4" >&2
   exit 1
 fi
-if ! echo "$result4" | grep -qiE "nonexistent-eco|no driver|drivers/nonexistent-eco.sh"; then
+if ! grep -qiE "nonexistent-eco|no driver|drivers/nonexistent-eco.sh" <<<"$result4"; then
   echo "FAIL scenario 4 (unknown ecosystem): error does not name the missing driver" >&2
   echo "$result4" >&2
   exit 1
@@ -236,7 +236,7 @@ if [ "$exit5" = "0" ]; then
   echo "$result5" >&2
   exit 1
 fi
-if ! echo "$result5" | grep -qiE "duplicate|collision|same name|'rust'"; then
+if ! grep -qiE "duplicate|collision|same name|'rust'" <<<"$result5"; then
   echo "FAIL scenario 5 (duplicate name): error does not name the collision" >&2
   echo "$result5" >&2
   exit 1
@@ -293,7 +293,7 @@ if [ "$exit6" = "0" ]; then
   echo "$result6" >&2
   exit 1
 fi
-if ! echo "$result6" | grep -qiE "order|before|precede|reversed"; then
+if ! grep -qiE "order|before|precede|reversed" <<<"$result6"; then
   echo "FAIL scenario 6 (reversed markers): error does not name the ordering problem" >&2
   echo "$result6" >&2
   exit 1
@@ -343,7 +343,7 @@ for mode7 in "--check" ""; do
     echo "$result7" >&2
     exit 1
   fi
-  if ! echo "$result7" | grep -q "retired-block"; then
+  if ! grep -q "retired-block" <<<"$result7"; then
     echo "FAIL scenario 7 ($label7): error does not name the orphaned block" >&2
     echo "$result7" >&2
     exit 1
@@ -663,12 +663,12 @@ if [ "$exit17" = "0" ]; then
   echo "$result17" >&2
   exit 1
 fi
-if ! printf '%s' "$result17" | grep -q "replace it with 'stub'"; then
+if ! grep -q "replace it with 'stub'" <<<"$result17"; then
   echo "FAIL scenario 17: error does not say to replace {{BLOCK_NAME}} with the block name" >&2
   echo "$result17" >&2
   exit 1
 fi
-if ! printf '%s' "$result17" | grep -q "is not a marker"; then
+if ! grep -q "is not a marker" <<<"$result17"; then
   echo "FAIL scenario 17: error does not say {{BLOCK_NAME}} is not a marker" >&2
   echo "$result17" >&2
   exit 1
